@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "ws",
-    "version": "5.1.4",
+    "version": "5.1.5",
     "titleLang": {
       "en": "Native Web socket",
       "de": "Native Web socket",
@@ -29,6 +29,19 @@
       "zh-cn": "该适配器允许与ioBroker通信不同的Web应用程序"
     },
     "news": {
+      "5.1.5": {
+        "en": "Improved authentication\nUpdated packages",
+        "de": "Bessere Authentifizierung\nNeue Pakete",
+        "ru": "Улучшенная аутентификация\nОбновленные пакеты",
+        "pt": "Melhor autenticação\nPacotes novos",
+        "nl": "Verbeterde authenticatie\nBijgewerkte pakketten",
+        "fr": "Authentification améliorée\nPackages mis à jour",
+        "it": "Autenticazione migliorata\nPacchi nuovi",
+        "es": "Autenticación mejorada\nPaquetes nuevos",
+        "pl": "Lepsze uwierzytelni\nZaktualizowane pakiety",
+        "uk": "Покращена аутентифікація\nОновлені пакети",
+        "zh-cn": "改进了身份验证\n更新的软件包"
+      },
       "5.1.4": {
         "en": "Removed the `process.exit()` fallback: `terminate()` always exists with js-controller 6, and `process.exit()` would end the whole host process in compact mode\nAdded the license section to the README\nRemoved news entries of versions that were not published to npm (#201)",
         "de": "Fallback `process.exit () `entfernt: `terminate ()` gibt es immer mit JS-Controller 6, und `process.exit () `beendet den ganzen Host-Prozess im Kompaktmodus\nLizenzteil zur README hinzugefügt\nNewseinträge nicht auf npm veröffentlichter Versionen entfernt (#201)",

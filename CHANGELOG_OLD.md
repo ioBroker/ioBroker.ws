@@ -1,4 +1,7 @@
 # Older changes
+## 5.0.2 (2026-08-31)
+* (@GermanBluefox) Updated packages
+
 ## 5.0.1 (2026-08-28)
 * (@GermanBluefox) Updated packages
 
