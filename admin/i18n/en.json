@@ -6,6 +6,8 @@
   "Let's Encrypt SSL": "Let's Encrypt SSL",
   "Let's Encrypt settings": "Let's Encrypt settings",
   "Listen on all IPs": "Listen on all IPs",
+  "Login timeout": "Login timeout",
+  "Main settings": "Main settings",
   "Port": "Port",
   "Port to check the domain": "Port to check the domain",
   "Private certificate": "Private certificate",
@@ -18,5 +20,6 @@
   "Use Lets Encrypt certificates": "Use Let's Encrypt certificates",
   "Use this instance for automatic update": "Use this instance for automatic update",
   "help_tip": "On save the adapter restarts with new configuration immediately",
-  "http2_hint": "Browsers load the pages over a single connection with many parallel requests. Clients without HTTP/2 automatically fall back to HTTP/1.1"
+  "http2_hint": "Browsers load the pages over a single connection with many parallel requests. Clients without HTTP/2 automatically fall back to HTTP/1.1",
+  "sec": "sec"
 }

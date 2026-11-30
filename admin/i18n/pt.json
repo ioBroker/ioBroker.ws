@@ -6,6 +6,8 @@
   "Let's Encrypt SSL": "Let's Encrypt SSL",
   "Let's Encrypt settings": "Vamos criptografar configurações",
   "Listen on all IPs": "Ouça todos os IPs",
+  "Login timeout": "Tempo limite de login",
+  "Main settings": "Configurações principais",
   "Port": "Porta",
   "Port to check the domain": "Porta para verificar o domínio",
   "Private certificate": "Certificado privado",
@@ -18,5 +20,6 @@
   "Use Lets Encrypt certificates": "Use Vamos criptografar certificados",
   "Use this instance for automatic update": "Use esta instância para atualização automática",
   "help_tip": "Em salvar, o adaptador reinicia com a nova configuração imediatamente",
-  "http2_hint": "Os navegadores carregam as páginas por uma única conexão com muitas solicitações paralelas. Clientes sem HTTP/2 usam automaticamente o HTTP/1.1"
+  "http2_hint": "Os navegadores carregam as páginas por uma única conexão com muitas solicitações paralelas. Clientes sem HTTP/2 usam automaticamente o HTTP/1.1",
+  "sec": "seg"
 }

@@ -6,6 +6,8 @@
   "Let's Encrypt SSL": "Let's Encrypt SSL",
   "Let's Encrypt settings": "让我们加密设置",
   "Listen on all IPs": "监听所有 IP",
+  "Login timeout": "登录超时",
+  "Main settings": "主要设置",
   "Port": "港口",
   "Port to check the domain": "检查域的端口",
   "Private certificate": "私人证书",
@@ -18,5 +20,6 @@
   "Use Lets Encrypt certificates": "使用 Let's Encrypt 证书",
   "Use this instance for automatic update": "使用此实例进行自动更新",
   "help_tip": "保存后适配器立即使用新配置重新启动",
-  "http2_hint": "浏览器通过单个连接并行发送多个请求来加载页面。不支持 HTTP/2 的客户端会自动回退到 HTTP/1.1"
+  "http2_hint": "浏览器通过单个连接并行发送多个请求来加载页面。不支持 HTTP/2 的客户端会自动回退到 HTTP/1.1",
+  "sec": "秒"
 }
