@@ -17,13 +17,24 @@ export declare class WsAdapter extends Adapter {
     private store;
     private secret;
     private certificates;
-    private bruteForce;
+    /** Model of the OAuth2 server, only with authentication */
+    private oauth2Model;
     private fileCache;
     constructor(options?: Partial<AdapterOptions>);
     onUnload(callback: () => void): void;
     onMessage(obj: ioBroker.Message): void;
     private readCached;
     private getContentType;
+    /**
+     * Check the user and the password of a socket (`?user=…&pass=…` or basic authentication) and of `detectUser`.
+     *
+     * Uses the check of the OAuth2 server, so wrong passwords are counted together with the login page, and a
+     * user with two-factor authentication cannot log in with the password alone.
+     *
+     * @param username name or ID of the user
+     * @param password the password
+     * @param cb gets the user without `system.user.` if the login was successful
+     */
     checkUser: (username: string, password: string, cb: (error: null | Error, result?: {
         logged_in: boolean;
         user?: string;

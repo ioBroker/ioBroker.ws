@@ -10,7 +10,7 @@ import * as bodyParser from 'body-parser';
 import cookieParser from 'cookie-parser';
 
 import { Adapter, type AdapterOptions, commonTools, EXIT_CODES } from '@iobroker/adapter-core'; // Get common adapter utils
-import { WebServer, createOAuth2Server } from '@iobroker/webserver';
+import { WebServer, createOAuth2Server, type OAuth2Model } from '@iobroker/webserver';
 import { SocketIO } from '@iobroker/ws-server';
 import type { SocketSettings, Store } from '@iobroker/socket-classes';
 import { SocketWS, type WsConfig } from '@iobroker/ws-server-library';
@@ -43,7 +43,8 @@ export class WsAdapter extends Adapter {
     private secret = 'Zgfr56gFe87jJOM';
     private certificates: ioBroker.Certificates | undefined;
 
-    private bruteForce: { [username: string]: { errors: number; time: number } } = {};
+    /** Model of the OAuth2 server, only with authentication */
+    private oauth2Model: OAuth2Model | null = null;
     private fileCache: Map<string, Buffer> = new Map();
 
     public constructor(options: Partial<AdapterOptions> = {}) {
@@ -130,6 +131,16 @@ export class WsAdapter extends Adapter {
         }
     }
 
+    /**
+     * Check the user and the password of a socket (`?user=…&pass=…` or basic authentication) and of `detectUser`.
+     *
+     * Uses the check of the OAuth2 server, so wrong passwords are counted together with the login page, and a
+     * user with two-factor authentication cannot log in with the password alone.
+     *
+     * @param username name or ID of the user
+     * @param password the password
+     * @param cb gets the user without `system.user.` if the login was successful
+     */
     checkUser = (
         username: string,
         password: string,
@@ -148,61 +159,18 @@ export class WsAdapter extends Adapter {
             .replace(/\./g, '_')
             .toLowerCase();
 
-        // Clean up stale brute force entries older than max lockout time (1 hour)
-        const now = Date.now();
-        for (const key of Object.keys(this.bruteForce)) {
-            if (now - this.bruteForce[key].time > 3600000) {
-                delete this.bruteForce[key];
-            }
+        if (!this.oauth2Model) {
+            cb(null, { logged_in: false });
+            return;
         }
 
-        if (this.bruteForce[username] && this.bruteForce[username].errors > 4) {
-            let minutes = Date.now() - this.bruteForce[username].time;
-            if (this.bruteForce[username].errors < 7) {
-                if (Date.now() - this.bruteForce[username].time < 60000) {
-                    minutes = 1;
-                } else {
-                    minutes = 0;
-                }
-            } else if (this.bruteForce[username].errors < 10) {
-                if (Date.now() - this.bruteForce[username].time < 180000) {
-                    minutes = Math.ceil((180000 - minutes) / 60000);
-                } else {
-                    minutes = 0;
-                }
-            } else if (this.bruteForce[username].errors < 15) {
-                if (Date.now() - this.bruteForce[username].time < 600000) {
-                    minutes = Math.ceil((600000 - minutes) / 60000);
-                } else {
-                    minutes = 0;
-                }
-            } else if (Date.now() - this.bruteForce[username].time < 3600000) {
-                minutes = Math.ceil((3600000 - minutes) / 60000);
-            } else {
-                minutes = 0;
-            }
-
-            if (minutes) {
-                return cb(
-                    new Error(`Too many errors. Try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`),
-                );
-            }
-        }
-
-        void this.checkPassword(username, password, (success: boolean, _user: string): void => {
-            if (!success) {
-                this.bruteForce[username] = this.bruteForce[username] || { errors: 0 };
-                this.bruteForce[username].time = Date.now();
-                this.bruteForce[username].errors++;
-            } else if (this.bruteForce[username]) {
-                delete this.bruteForce[username];
-            }
-
-            if (success) {
-                return cb(null, { logged_in: true });
-            }
-            return cb(null);
-        });
+        this.oauth2Model.checkLogin(username, password || '').then(
+            result => cb(null, 'error' in result ? { logged_in: false } : { logged_in: true, user: result.user }),
+            (error: unknown) => {
+                this.log.error(`Cannot check the password of "${username}": ${error as Error}`);
+                cb(error instanceof Error ? error : new Error(String(error)));
+            },
+        );
     };
 
     detectUser = (req: Request, res: Response, next: NextFunction): void => {
@@ -210,17 +178,12 @@ export class WsAdapter extends Adapter {
             // Try to extract user from query parameters
             if (req.query?.user && req.query.pass) {
                 // Check user and password
-                void this.checkPassword(
-                    req.query.user as string,
-                    req.query.pass as string,
-                    (res: boolean, user: string): void => {
-                        if (res) {
-                            // Store it
-                            req.user = user.startsWith(`system.adapter.`) ? user : `system.adapter.${user}`;
-                        }
-                        next();
-                    },
-                );
+                this.checkUser(req.query.user as string, req.query.pass as string, (_error, result): void => {
+                    if (result?.logged_in && result.user) {
+                        req.user = `system.user.${result.user}`;
+                    }
+                    next();
+                });
                 return;
             }
 
@@ -268,10 +231,9 @@ export class WsAdapter extends Adapter {
                 const user = parts.shift();
                 const pass = parts.join(':');
                 if (user && pass) {
-                    void this.checkPassword(user, pass, (res: boolean, user: string): void => {
-                        if (res) {
-                            // Store it
-                            req.user = user.startsWith(`system.adapter.`) ? user : `system.adapter.${user}`;
+                    this.checkUser(user, pass, (_error, result): void => {
+                        if (result?.logged_in && result.user) {
+                            req.user = `system.user.${result.user}`;
                         }
                         next();
                     });
@@ -399,7 +361,7 @@ export class WsAdapter extends Adapter {
                             this.server.app.use(bodyParser.json());
 
                             // Activate OAuth2 server
-                            createOAuth2Server(this, {
+                            this.oauth2Model = createOAuth2Server(this, {
                                 app: this.server.app,
                                 secure: this.config.secure,
                                 accessLifetime: parseInt(this.config.ttl as string, 10) || 3600,
