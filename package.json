@@ -36,7 +36,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/legacy-testing": "^4.0.2",
     "@iobroker/testing": "^6.3.5",
-    "@iobroker/types": "^7.2.5",
+    "@iobroker/types": "^8.0.0",
     "@iobroker/ws": "^3.2.0",
     "@tsconfig/node22": "^22.0.8",
     "@types/body-parser": "^2.2.0",
