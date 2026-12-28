@@ -70,6 +70,9 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights
+
 ### 5.1.5 (2026-11-30)
 * (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
