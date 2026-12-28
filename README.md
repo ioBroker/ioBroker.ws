@@ -72,6 +72,10 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights
+* (@GermanBluefox) Long requests, e.g. the export of a large vis-2 project, no longer end with "timeout" after 30 seconds
+* (@GermanBluefox) The client works again in Safari before 16.4 (iOS/iPadOS 15 and older)
+* (@GermanBluefox) Sessions end when the user is disabled or deleted or gets a new password
+* (@GermanBluefox) Updated packages
 
 ### 5.1.5 (2026-11-30)
 * (@GermanBluefox) Improved authentication
