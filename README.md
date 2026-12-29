@@ -70,6 +70,9 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only
+
 ### 5.2.0 (2026-12-28)
 * (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights
 * (@GermanBluefox) Long requests, e.g. the export of a large vis-2 project, no longer end with "timeout" after 30 seconds
