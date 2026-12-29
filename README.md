@@ -77,7 +77,7 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.3.0 (2026-12-29)
 * (@GermanBluefox) After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance
 
 ### 5.2.1 (2026-12-29)
@@ -98,9 +98,6 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 * (@GermanBluefox) Removed the `process.exit()` fallback: `terminate()` always exists with js-controller 6, and `process.exit()` would end the whole host process in compact mode
 * (@GermanBluefox) Added the license section to the README
 * (@GermanBluefox) Removed news entries of versions that were not published to npm (#201)
-
-### 5.1.3 (2026-10-14)
-* (@GermanBluefox) Updated packages
 
 ## License
 

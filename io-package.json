@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "ws",
-    "version": "5.2.1",
+    "version": "5.3.0",
     "titleLang": {
       "en": "Native Web socket",
       "de": "Native Web socket",
@@ -29,6 +29,19 @@
       "zh-cn": "该适配器允许与ioBroker通信不同的Web应用程序"
     },
     "news": {
+      "5.3.0": {
+        "en": "After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance",
+        "de": "Nach der Anmeldung bekommen Seiten auf anderen Servern nur dann ein Zugriffstoken, wenn ihre Adresse in den Einstellungen der Instanz erlaubt ist",
+        "ru": "После входа страницы на других серверах получают токен доступа, только если их адрес разрешён в настройках экземпляра",
+        "pt": "Após o login, as páginas noutros servidores só recebem um token de acesso se o seu endereço for permitido nas configurações da instância",
+        "nl": "Na het aanmelden krijgen pagina's op andere servers alleen een toegangstoken als hun adres is toegestaan in de instellingen van de instantie",
+        "fr": "Après la connexion, les pages d'autres serveurs ne reçoivent un jeton d'accès que si leur adresse est autorisée dans les paramètres de l'instance",
+        "it": "Dopo l'accesso, le pagine su altri server ricevono un token di accesso solo se il loro indirizzo è consentito nelle impostazioni dell'istanza",
+        "es": "Tras iniciar sesión, las páginas de otros servidores solo reciben un token de acceso si su dirección está permitida en la configuración de la instancia",
+        "pl": "Po zalogowaniu strony na innych serwerach otrzymują token dostępu tylko wtedy, gdy ich adres jest dozwolony w ustawieniach instancji",
+        "uk": "Після входу сторінки на інших серверах отримують токен доступу, лише якщо їхню адресу дозволено в налаштуваннях екземпляра",
+        "zh-cn": "登录后，其他服务器上的页面只有在实例设置中允许其地址时才会获得访问令牌"
+      },
       "5.2.1": {
         "en": "Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only",
         "de": "Login-Seite aktualisiert: Sie fragt den Code der Zwei-Faktor-Authentifizierung ab und öffnet nach der Anmeldung nur noch Webseiten",
@@ -106,19 +119,6 @@
         "pl": "Kopia klienta przeglądarki pod `build/lib/socket.io.js` jest odświeżana przez kompilację zamiast pozostawać w tyle. Zatrzymał się w kwietniowej wersji i nadal przenosił ciąg zapytania strony na adres WebSocket bez ponownego kodowania go, więc strona, której adres zawiera zakodowany „#” - kolor wykresu, na przykład - wytworzyła adres z fragmentem, do którego przeglądarka odmawia otwarcia WebSocket. Tylko web 8.x odczytuje tę kopię; web 9.x pobiera klienta z `@iobroker /ws-server-library` i nigdy nie został dotknięty",
         "uk": "Копія клієнта браузера у розділі `build/lib/socket.io.js` оновлюється збіркою замість того, щоб залишатися позаду. Він зупинився у версії квітня і все ще переніс рядок запиту сторінки в адресу WebSocket, не кодуючи її знову, тому сторінка, адреса якої містить закодований `#` - колір діаграми, наприклад, - створила адресу з фрагментом, якому браузер відмовляється відкривати WebSocket. Лише web 8.x читає цю копію; web 9.x бере клієнт з `@iobroker /ws-server-library` і ніколи не зазнав впливу",
         "zh-cn": "“build/lib/socket.io.js” 下的浏览器客户端副本由编译版本刷新，而不是留在后面。它在4月的版本中已停止，并且仍然将该页面的查询字符串传送到WebSocket地址中，而没有再次对其进行编码，因此一个地址包含已编码的`#`（例如图表的颜色）的页面生成了一个带有片段的地址，但浏览器拒绝向其打开WebSocket。只有 Web 8.x 可以读取这个副本；web 9.x 从 '@iobroker /ws-server-library `获取客户端，从未受到影响"
-      },
-      "5.1.1": {
-        "en": "Added the HTTP/2 option (enabled by default, with HTTP/1.1 fallback, only used with HTTPS)\nUpdated packages",
-        "de": "Option HTTP/2 hinzugefügt (standardmäßig aktiviert, mit HTTP/1.1-Fallback, nur mit HTTPS)\nNeue Pakete",
-        "ru": "Добавлена опция HTTP/2 (включена по умолчанию, с резервным вариантом HTTP/1.1, используется только с HTTPS)\nОбновленные пакеты",
-        "pt": "Adicionada a opção HTTP/2 (ativada por padrão, com o HTTP/1.1, só com HTTPS)\nPacotes novos",
-        "nl": "De HTTP/2 optie toegevoegd (standaard ingeschakeld, met HTTP/1.1 fallback, alleen gebruikt met HTTPS)\nBijgewerkte pakketten",
-        "fr": "Ajout de l'option HTTP/2 (activée par défaut, avec repli HTTP/1.1, uniquement en HTTPS)\nPackages mis à jour",
-        "it": "Aggiunta l'opzione HTTP/2 (di default, con fallback HTTP/1.1, usata solo con HTTPS)\nPacchi nuovi",
-        "es": "Se ha añadido la opción HTTP/2 (activada por defecto, con HTTP/1.1, solo se usa con HTTPS)\nPaquetes nuevos",
-        "pl": "Dodano opcję HTTP/2 (domyślnie włączona, z protokołem protokołu HTTP/1.1, używana tylko z HTTPS)\nZaktualizowane pakiety",
-        "uk": "Додано параметр HTTP/2 (увімкнено за замовчуванням, із запасним HTTP/1.1, використовується лише з HTTPS)\nОновлені пакети",
-        "zh-cn": "添加了 HTTP/2 选项（默认启用，使用 HTTP/1.1 备用，仅用于 HTTPS）\n更新的软件包"
       }
     },
     "authors": [
