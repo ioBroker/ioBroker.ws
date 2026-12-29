@@ -9,6 +9,11 @@ export interface WsAdapterConfig extends WsConfig {
      * stay with HTTP/1.1.
      */
     http2: boolean;
+    /**
+     * Addresses of web pages on other servers that get an access token after the login. Undefined for an instance
+     * that was created before this setting existed.
+     */
+    loginOrigins?: string[];
 }
 export declare class WsAdapter extends Adapter {
     config: WsAdapterConfig;
@@ -16,6 +21,8 @@ export declare class WsAdapter extends Adapter {
     private readonly socketIoFile;
     private store;
     private secret;
+    /** Pages on other servers that get an access token after the login */
+    private loginOrigins;
     private certificates;
     /** Model of the OAuth2 server, only with authentication */
     private oauth2Model;

@@ -21,5 +21,7 @@
   "Use this instance for automatic update": "Utilizza questa istanza per l'aggiornamento automatico",
   "help_tip": "Al salvataggio, l'adattatore si riavvia immediatamente con la nuova configurazione",
   "http2_hint": "I browser caricano le pagine tramite un'unica connessione con molte richieste parallele. I client senza HTTP/2 passano automaticamente a HTTP/1.1",
-  "sec": "sec"
+  "sec": "sec",
+  "Allowed addresses for the login": "Indirizzi consentiti per l'accesso",
+  "loginOrigins_help": "Pagine web su altri server che ricevono un token di accesso dopo il login, ad esempio https://visu.example.com. Le pagine su questo host sono sempre consentite."
 }
