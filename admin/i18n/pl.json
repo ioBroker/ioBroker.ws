@@ -21,5 +21,7 @@
   "Use this instance for automatic update": "Użyj tej instancji do automatycznej aktualizacji",
   "help_tip": "Po zapisaniu adapter natychmiast uruchamia się ponownie z nową konfiguracją",
   "http2_hint": "Przeglądarki ładują strony przez jedno połączenie z wieloma równoległymi żądaniami. Klienci bez HTTP/2 automatycznie korzystają z HTTP/1.1",
-  "sec": "s"
+  "sec": "s",
+  "Allowed addresses for the login": "Dozwolone adresy dla logowania",
+  "loginOrigins_help": "Strony na innych serwerach, które po zalogowaniu otrzymują token dostępu, np. https://visu.example.com. Strony na tym hoście są zawsze dozwolone."
 }

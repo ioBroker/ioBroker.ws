@@ -99,6 +99,7 @@ describe(`Test ${adapterShortName} adapter`, function () {
 
             //config.native.dbtype   = 'sqlite';
             config.native.auth = true;
+            config.native.loginOrigins = ['https://Visu.example.com/page', 'visu.example.com'];
 
             await setup.setAdapterConfig(config.common, config.native);
 
@@ -167,6 +168,13 @@ describe(`Test ${adapterShortName} adapter`, function () {
         }
         // the right password is no failed attempt, so the login works again without the second factor
         assert.strictEqual(await socketLogin('admin', ADMIN_PASSWORD), 'ready');
+    });
+
+    it(`Test ${adapterShortName} adapter: tells the login page the allowed addresses`, async function () {
+        this.timeout(20000);
+        await waitForServer();
+        const res = await fetch(`http://127.0.0.1:${PORT}/auth`);
+        assert.deepStrictEqual(await res.json(), { auth: true, loginOrigins: ['https://visu.example.com'] });
     });
 
     /*

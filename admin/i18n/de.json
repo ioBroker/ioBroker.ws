@@ -21,5 +21,7 @@
     "Use this instance for automatic update": "Diese Instanz für automatische Updates verwenden",
     "help_tip": "Beim Speichern von Einstellungen wird der Adapter sofort neu gestartet.",
     "http2_hint": "Browser laden die Seiten über eine einzige Verbindung mit vielen parallelen Anfragen. Clients ohne HTTP/2 fallen automatisch auf HTTP/1.1 zurück",
-    "sec": "Sek."
+    "sec": "Sek.",
+    "Allowed addresses for the login": "Erlaubte Adressen für den Login",
+    "loginOrigins_help": "Webseiten auf anderen Servern, die nach dem Login ein Zugriffstoken bekommen, z.B. https://visu.example.com. Seiten auf diesem Host sind immer erlaubt."
 }

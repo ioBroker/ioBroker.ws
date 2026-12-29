@@ -14,6 +14,7 @@ import { WebServer, createOAuth2Server, type OAuth2Model } from '@iobroker/webse
 import { SocketIO } from '@iobroker/ws-server';
 import type { SocketSettings, Store } from '@iobroker/socket-classes';
 import { SocketWS, type WsConfig } from '@iobroker/ws-server-library';
+import { parseLoginOrigins } from './lib/loginOrigins';
 
 type Server = HttpServer | HttpsServer;
 
@@ -25,6 +26,11 @@ export interface WsAdapterConfig extends WsConfig {
      * stay with HTTP/1.1.
      */
     http2: boolean;
+    /**
+     * Addresses of web pages on other servers that get an access token after the login. Undefined for an instance
+     * that was created before this setting existed.
+     */
+    loginOrigins?: string[];
 }
 
 export class WsAdapter extends Adapter {
@@ -41,6 +47,8 @@ export class WsAdapter extends Adapter {
     private readonly socketIoFile: string;
     private store: Store | null = null;
     private secret = 'Zgfr56gFe87jJOM';
+    /** Pages on other servers that get an access token after the login */
+    private loginOrigins: string[] = [];
     private certificates: ioBroker.Certificates | undefined;
 
     /** Model of the OAuth2 server, only with authentication */
@@ -289,7 +297,10 @@ export class WsAdapter extends Adapter {
             res.send(this.namespace);
         } else if (url === '/auth') {
             res.setHeader('Content-Type', 'application/json');
-            res.json({ auth: this.config.auth });
+            res.json(
+                // the login page needs the allowed addresses
+                this.config.auth ? { auth: true, loginOrigins: this.loginOrigins } : { auth: this.config.auth },
+            );
         } else if (this.config.auth && (!url || url === '/' || url === '/login.html' || url === '/login')) {
             res.setHeader('Content-Type', 'text/html');
             res.send(this.readCached(`${__dirname}/../public/index.html`));
@@ -439,6 +450,14 @@ export class WsAdapter extends Adapter {
 
     async main(): Promise<void> {
         if (this.config.auth) {
+            const { origins, invalid } = parseLoginOrigins(this.config.loginOrigins);
+            this.loginOrigins = origins;
+            if (invalid.length) {
+                this.log.warn(
+                    `Allowed addresses for the login: ${invalid.join(', ')} ignored. An address looks like https://visu.example.com`,
+                );
+            }
+
             const systemConfig = await this.getForeignObjectAsync('system.config');
             // Generate secret for session manager
             if (systemConfig) {

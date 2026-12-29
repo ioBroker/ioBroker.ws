@@ -64,12 +64,22 @@ You can find the description of every supported method [here](https://github.com
 
 It is suggested to use [socket class](https://github.com/ioBroker/socket-client) for communication. 
 
+## Login for pages on other servers
+With authentication, a page can send the user to the login page of this adapter: `http://IP:8084/login?href=URL_OF_THE_PAGE`.
+After the login, the page is opened with an access token in the URL (`?token=...`).
+
+Only pages on the same host get a token, on every port. The address of a page on another server must be added in the settings of the instance under *Allowed addresses for the login*, e.g. `https://visu.example.com`.
+This is also required for a page on `localhost`, e.g. during development: `http://localhost:3000`.
+
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance
+
 ### 5.2.1 (2026-12-29)
 * (@GermanBluefox) Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only
 

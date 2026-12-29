@@ -21,5 +21,7 @@
   "Use this instance for automatic update": "Use this instance for automatic update",
   "help_tip": "On save the adapter restarts with new configuration immediately",
   "http2_hint": "Browsers load the pages over a single connection with many parallel requests. Clients without HTTP/2 automatically fall back to HTTP/1.1",
-  "sec": "sec"
+  "sec": "sec",
+  "Allowed addresses for the login": "Allowed addresses for the login",
+  "loginOrigins_help": "Web pages on other servers that get an access token after the login, e.g. https://visu.example.com. Pages on this host are always allowed."
 }

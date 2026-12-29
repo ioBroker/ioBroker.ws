@@ -21,5 +21,7 @@
   "Use this instance for automatic update": "使用此实例进行自动更新",
   "help_tip": "保存后适配器立即使用新配置重新启动",
   "http2_hint": "浏览器通过单个连接并行发送多个请求来加载页面。不支持 HTTP/2 的客户端会自动回退到 HTTP/1.1",
-  "sec": "秒"
+  "sec": "秒",
+  "Allowed addresses for the login": "允许的登录地址",
+  "loginOrigins_help": "登录后可获得访问令牌的其他服务器上的网页，例如 https://visu.example.com。此主机上的页面始终允许。"
 }
