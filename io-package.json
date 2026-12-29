@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "ws",
-    "version": "5.2.0",
+    "version": "5.2.1",
     "titleLang": {
       "en": "Native Web socket",
       "de": "Native Web socket",
@@ -29,6 +29,19 @@
       "zh-cn": "该适配器允许与ioBroker通信不同的Web应用程序"
     },
     "news": {
+      "5.2.1": {
+        "en": "Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only",
+        "de": "Login-Seite aktualisiert: Sie fragt den Code der Zwei-Faktor-Authentifizierung ab und öffnet nach der Anmeldung nur noch Webseiten",
+        "ru": "Обновлена страница входа: она запрашивает код двухфакторной аутентификации, а после входа открывает только веб-страницы",
+        "pt": "Página de login atualizada: pede o código da autenticação de dois fatores e, após o login, só abre páginas web",
+        "nl": "Aanmeldpagina bijgewerkt: ze vraagt om de code van de tweefactorauthenticatie en opent na het aanmelden alleen nog webpagina's",
+        "fr": "Page de connexion mise à jour : elle demande le code de l'authentification à deux facteurs et n'ouvre après la connexion que des pages web",
+        "it": "Pagina di accesso aggiornata: chiede il codice dell'autenticazione a due fattori e dopo l'accesso apre solo pagine web",
+        "es": "Página de inicio de sesión actualizada: pide el código de la autenticación de dos factores y, tras iniciar sesión, solo abre páginas web",
+        "pl": "Zaktualizowano stronę logowania: pyta o kod uwierzytelniania dwuskładnikowego, a po zalogowaniu otwiera tylko strony internetowe",
+        "uk": "Оновлено сторінку входу: вона запитує код двофакторної автентифікації, а після входу відкриває лише веб-сторінки",
+        "zh-cn": "更新了登录页面：会要求输入双重身份验证的验证码，登录后只打开网页"
+      },
       "5.2.0": {
         "en": "Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights\nLong requests, e.g. the export of a large vis-2 project, no longer end with \"timeout\" after 30 seconds\nThe client works again in Safari before 16.4 (iOS/iPadOS 15 and older)\nSessions end when the user is disabled or deleted or gets a new password\nUpdated packages",
         "de": "`@iobroker/socket-classes` auf 2.14.3 aktualisiert: Anmeldung und Rechte von Benutzern ohne Administratorrechte werden besser geprüft\nLange Anfragen, z. B. der Export eines großen vis-2-Projekts, enden nicht mehr nach 30 Sekunden mit \"timeout\"\nDer Client funktioniert wieder in Safari vor 16.4 (iOS/iPadOS 15 und älter)\nSitzungen enden, wenn der Benutzer deaktiviert oder gelöscht wird oder ein neues Passwort bekommt\nPakete aktualisiert",
@@ -106,19 +119,6 @@
         "pl": "Dodano opcję HTTP/2 (domyślnie włączona, z protokołem protokołu HTTP/1.1, używana tylko z HTTPS)\nZaktualizowane pakiety",
         "uk": "Додано параметр HTTP/2 (увімкнено за замовчуванням, із запасним HTTP/1.1, використовується лише з HTTPS)\nОновлені пакети",
         "zh-cn": "添加了 HTTP/2 选项（默认启用，使用 HTTP/1.1 备用，仅用于 HTTPS）\n更新的软件包"
-      },
-      "4.1.0": {
-        "en": "Updated packages\nFixed possible bugs",
-        "de": "Aktualisierte Pakete\nMögliche Fehler behoben",
-        "ru": "Обновленные пакеты\nИсправленные возможные баги",
-        "pt": "Pacotes atualizados\nCorrigidos possíveis erros",
-        "nl": "Bijgewerkte pakketten\nVaste mogelijke bugs",
-        "fr": "Paquets mis à jour\nCorrection des bugs possibles",
-        "it": "Pacchetti aggiornati\nCorretti possibili bug",
-        "es": "Paquetes actualizados\nErrores fijos posibles",
-        "pl": "Aktualizacja pakietów\nNaprawiono możliwe błędy",
-        "uk": "Оновлені пакети\nВиправлено можливі помилки",
-        "zh-cn": "更新软件包\n固定可能的错误"
       }
     },
     "authors": [
