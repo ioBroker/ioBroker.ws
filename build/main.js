@@ -410,6 +410,8 @@ class WsAdapter extends adapter_core_1.Adapter {
         }
     }
     async main() {
+        // On the slave of a redundant pair everything is loaded, but the server starts when its host is the master
+        await this.redundancy?.whenActive?.();
         if (this.config.auth) {
             const { origins, invalid } = (0, loginOrigins_1.parseLoginOrigins)(this.config.loginOrigins);
             this.loginOrigins = origins;
