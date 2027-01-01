@@ -15,7 +15,7 @@
     "Undo": "Rückgängig machen",
     "Use HTTP/2": "HTTP/2 verwenden",
     "http2_hint": "Browser laden die Seiten über eine einzige Verbindung mit vielen parallelen Anfragen. Clients ohne HTTP/2 fallen automatisch auf HTTP/1.1 zurück",
-    "sec": "Sek.",
+    "sec": "Sek",
     "Allowed addresses for the login": "Erlaubte Adressen für die Anmeldung",
     "loginOrigins_help": "Webseiten auf anderen Servern, die nach der Anmeldung ein Zugriffstoken bekommen, z. B. https://visu.example.com. Seiten auf diesem Host sind immer erlaubt.",
     "Warning!": "Warnung!",

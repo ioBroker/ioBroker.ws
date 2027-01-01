@@ -12,7 +12,7 @@
   "Read about Let's Encrypt certificates": "En savoir plus sur les certificats Let's Encrypt",
   "Run as": "Exécuter en tant que",
   "Secure(HTTPS)": "Connexion sécurisée (HTTPS)",
-  "Undo": "Annuler",
+  "Undo": "Annuler l'action",
   "Use HTTP/2": "Utiliser HTTP/2",
   "http2_hint": "Les navigateurs chargent les pages via une seule connexion avec de nombreuses requêtes parallèles. Les clients sans HTTP/2 reviennent automatiquement à HTTP/1.1",
   "sec": "s",
