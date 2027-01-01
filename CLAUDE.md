@@ -48,7 +48,7 @@ Uses Mocha + Chai. Integration tests (`test/testAdapter.js`) spin up a js-contro
 
 - `tsconfig.json` - Type checking only (`noEmit: true`), strict mode, target ES2022, module Node16
 - `tsconfig.build.json` - Extends root, enables emit for compilation
-- Node.js >= 20 required
+- Node.js >= 22.22.2 required
 
 ## Linting
 
