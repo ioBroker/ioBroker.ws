@@ -80,6 +80,8 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 ### **WORK IN PROGRESS**
 * (@Apollon77) Revised all texts and the translations
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 
 ### 5.3.0 (2026-12-29)
 * (@GermanBluefox) After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance
@@ -103,11 +105,13 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 * (@GermanBluefox) Added the license section to the README
 * (@GermanBluefox) Removed news entries of versions that were not published to npm (#201)
 
+The older entries are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
+
 ## License
 
 The MIT License (MIT)
 
-Copyright (c) 2014-2026 bluefox <dogafox@gmail.com>
+Copyright (c) 2014-2027 bluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
