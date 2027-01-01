@@ -77,7 +77,7 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.4.0 (2027-01-01)
 * (@Apollon77) Revised all texts and the translations
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
@@ -99,11 +99,6 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 ### 5.1.5 (2026-11-30)
 * (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
-
-### 5.1.4 (2026-11-15)
-* (@GermanBluefox) Removed the `process.exit()` fallback: `terminate()` always exists with js-controller 6, and `process.exit()` would end the whole host process in compact mode
-* (@GermanBluefox) Added the license section to the README
-* (@GermanBluefox) Removed news entries of versions that were not published to npm (#201)
 
 The older entries are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
