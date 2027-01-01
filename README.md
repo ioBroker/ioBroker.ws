@@ -26,9 +26,9 @@ It is useful to read about the [structure of the objects](https://github.com/ioB
 
 ## Brief description of the concept
 ### Object
-Object is a description of a data point or group. The group could content other data points in this case it called a channel. If a group consists of other channels, in this case it is called a device. 
+Object is a description of a data point or group. The group could contain other data points; in this case it is called a channel. If a group consists of other channels, in this case it is called a device. 
 
-Object is meta-information that describes data point and could content: max/min value, unit, name, default value, type of value, information for adapter for communication (e.g., IP address) and so on.
+Object is meta-information that describes data point and could contain: max/min value, unit, name, default value, type of value, information for adapter for communication (e.g., IP address) and so on.
 
 ### State
 State is the actual value of the data point and presented by a JavaScript object: 
@@ -77,6 +77,9 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
+
 ### 5.3.0 (2026-12-29)
 * (@GermanBluefox) After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance
 
