@@ -449,6 +449,9 @@ export class WsAdapter extends Adapter {
     }
 
     async main(): Promise<void> {
+        // On the slave of a redundant pair everything is loaded, but the server starts when its host is the master
+        await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
+
         if (this.config.auth) {
             const { origins, invalid } = parseLoginOrigins(this.config.loginOrigins);
             this.loginOrigins = origins;
