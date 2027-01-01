@@ -79,6 +79,7 @@ This is also required for a page on `localhost`, e.g. during development: `http:
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@Apollon77) Revised all texts and the translations
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 
 ### 5.3.0 (2026-12-29)
 * (@GermanBluefox) After the login, pages on other servers get an access token only if their address is allowed in the settings of the instance
